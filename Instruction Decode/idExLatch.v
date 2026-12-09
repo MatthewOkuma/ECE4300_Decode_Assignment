@@ -10,6 +10,7 @@ module idExLatch(
     input wire [31:0] readdat1,
     input wire [31:0] readdat2,
     input wire [31:0] sign_ext,
+    input wire [4:0] instr_bits_25_21,
     input wire [4:0] instr_bits_20_16,
     input wire [4:0] instr_bits_15_11,
     
@@ -20,6 +21,7 @@ module idExLatch(
     output reg [31:0] readdat1_out,
     output reg [31:0] readdat2_out,
     output reg [31:0] sign_ext_out,
+    output reg [4:0] instr_bits_25_21_out,
     output reg [4:0] instr_bits_20_16_out,
     output reg [4:0] instr_bits_15_11_out
     );
@@ -35,6 +37,7 @@ module idExLatch(
                     readdat1_out         <= 32'b0;
                     readdat2_out         <= 32'b0;
                     sign_ext_out         <= 32'b0;
+                    instr_bits_25_21_out <= 5'b0;
                     instr_bits_20_16_out <= 5'b0;
                     instr_bits_15_11_out <= 5'b0;
                 end
@@ -47,6 +50,7 @@ module idExLatch(
                     readdat1_out         <= readdat1;
                     readdat2_out         <= readdat2;
                     sign_ext_out         <= sign_ext;
+                    instr_bits_25_21_out <= instr_bits_25_21;
                     instr_bits_20_16_out <= instr_bits_20_16;
                     instr_bits_15_11_out <= instr_bits_15_11;
                 end
